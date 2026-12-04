@@ -74,7 +74,7 @@ section:not(.stage){padding:clamp(5rem,11vw,9.5rem) var(--pad)}
 .climb li{display:grid;gap:.6rem;align-content:start}
 .step{font:700 clamp(3rem,6vw,4.8rem)/.9 var(--display),sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--ink);letter-spacing:-.04em}
 .climb p{color:var(--mute)}
-.work{background:var(--haze)}
+.work{background:var(--haze);overflow-x:clip}
 .swap{display:grid;gap:2.5rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
 .side h3{font-size:1rem;font-family:var(--body),sans-serif;font-weight:600;color:var(--mute);margin-bottom:1rem}
 .side ul{display:grid;gap:.75rem}
