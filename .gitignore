@@ -11,3 +11,7 @@ playwright-report/
 .DS_Store
 .impeccable/
 research/shots/
+research/
+
+# drafts with research references stay local
+copy/
