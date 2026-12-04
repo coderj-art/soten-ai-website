@@ -8,6 +8,13 @@ import { BOOKING_URL, CTA } from "@/lib/site";
 const before = ["Consultant locations on a whiteboard", "No pipeline", "Notes and voice notes getting lost", "Most of it in the owner's head"];
 const after = ["Consultant tracking, with history", "A pipeline", "Notes and voice notes in one place", "An AI layer they can ask questions"];
 
+const steps = [
+  { frame: "001", title: "Learn how your business works", detail: "What you sell, who does what, how a job moves through the business." },
+  { frame: "035", title: "Get the records in order", detail: "We check what you already keep and what we can use. We tell you what's missing before anything depends on it." },
+  { frame: "051", title: "Give your team a place to ask", detail: "Built on that knowledge and those records." },
+  { frame: "081", title: "Fix the first job", detail: "The one taking the most time. More can be built on the same base later." },
+];
+
 export default function Home() {
   return (
     <>
@@ -27,47 +34,60 @@ export default function Home() {
         <section id="build" className="build" aria-labelledby="build-h">
           <h2 id="build-h">One place to find answers. One job fixed first.</h2>
           <p className="lede">We call it an AI operating system. In plain words, it&apos;s three things:</p>
-          <ol className="layers">
-            <li><h3>What your business knows</h3><p>Your services, how jobs run, who does what. The things people usually have to ask you.</p></li>
-            <li><h3>The records behind the work</h3><p>Brought into one place and checked. The AI reads from these records.</p></li>
-            <li><h3>One job made easier</h3><p>A system built around the job that piles up the most.</p></li>
-          </ol>
+          <div className="layer-study">
+            <div className="plates" aria-hidden="true">
+              <div className="plate terrain">
+                <Image src="/wipe/clear.webp" alt="" fill sizes="(min-width: 900px) 36vw, 75vw" />
+              </div>
+              <div className="plate grid" />
+              <div className="plate lens" />
+            </div>
+            <ol className="layers">
+              <li><h3>What your business knows</h3><p>Your services, how jobs run, who does what. The things people usually have to ask you.</p></li>
+              <li><h3>The records behind the work</h3><p>Brought into one place and checked. The AI reads from these records.</p></li>
+              <li><h3>One job made easier</h3><p>A system built around the job that piles up the most.</p></li>
+            </ol>
+          </div>
           <p className="lede">So your team finds more answers without you. And you spend less of your day holding it all together.</p>
         </section>
 
-        <section id="how" className="how" aria-labelledby="how-h">
-          <div className="how-in">
-          <h2 id="how-h">Foundations first. Then the bottleneck.</h2>
-          <div className="arc" aria-hidden="true">
-            {/* the arc's path is drawn by Motion.tsx at the box's real pixel size */}
-            <svg><path className="track" /><path className="lit-path" /></svg>
-            <span className="sun" />
-          </div>
-          <ol className="climb">
-            <li><span className="step" aria-hidden="true">1</span><h3>Learn how your business works</h3><p>What you sell, who does what, how a job moves through the business.</p></li>
-            <li><span className="step" aria-hidden="true">2</span><h3>Get the records in order</h3><p>We check what you already keep and what we can use. We tell you what&apos;s missing before anything depends on it.</p></li>
-            <li><span className="step" aria-hidden="true">3</span><h3>Give your team a place to ask</h3><p>Built on that knowledge and those records.</p></li>
-            <li><span className="step" aria-hidden="true">4</span><h3>Fix the first job</h3><p>The one taking the most time. More can be built on the same base later.</p></li>
-          </ol>
+        <section id="how" className="how passage" aria-labelledby="how-h">
+          <div className="passage-stage">
+            <h2 id="how-h">Foundations first. Then the bottleneck.</h2>
+            <ol className="climb">
+              {steps.map(({ frame, title, detail }, i) => (
+                <li key={frame}>
+                  <div className="exposure" aria-hidden="true">
+                    <Image src={`/sky/f${frame}.webp`} alt="" fill sizes="(min-width: 900px) 72vw, 100vw" />
+                    <span className="step">{i + 1}</span>
+                  </div>
+                  <div className="caption">
+                    <h3>{title}</h3>
+                    <p>{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="reel-progress" aria-hidden="true"><span /></div>
           </div>
         </section>
 
         <section id="work" className="work" aria-labelledby="work-h">
           <h2 id="work-h">From a whiteboard to one system.</h2>
           <p className="lede">A project management firm kept track of its people on a whiteboard. Most of it lived in the owner&apos;s head. We built them one system.</p>
-          <div className="swap">
-            {/* storm and clear sky, same view (Seedream 5.5 via Tein, 4 Dec 2026); scroll wipes the storm back to the Before side */}
-            <div className="wipe" aria-hidden="true">
-              <Image src="/wipe/clear.webp" alt="" fill sizes="(min-width: 1280px) 1180px, 100vw" />
-              <Image className="storm" src="/wipe/storm.webp" alt="" fill sizes="(min-width: 1280px) 1180px, 100vw" />
-            </div>
-            <div className="side before">
-              <h3>Before</h3>
-              <ul>{before.map((t) => <li key={t}>{t}</li>)}</ul>
-            </div>
-            <div className="side after">
-              <h3>After</h3>
-              <ul>{after.map((t) => <li key={t}>{t}</li>)}</ul>
+          <div className="comparison passage">
+            <div className="passage-stage">
+              <div className="swap">
+                {[{ title: "Before", items: before, photo: "storm" }, { title: "After", items: after, photo: "clear" }].map(({ title, items, photo }) => (
+                  <div className={`side ${photo}`} key={title}>
+                    <Image src={`/wipe/${photo}.webp`} alt="" fill sizes="100vw" />
+                    <div className="case-copy">
+                      <h3>{title}</h3>
+                      <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           <p className="result">It took about four weeks. Things stopped getting lost.</p>
@@ -82,7 +102,7 @@ export default function Home() {
           <span className="rule" aria-hidden="true" />
           <div className="diag">
             <h3>The Diagnostic</h3>
-            <p className="fig">£1,500 <span>one week</span></p>
+            <p className="fig">£1,500 <span>one week</span><i aria-hidden="true" /></p>
             <p>We look at your records and how work moves through your business. Then we pick the first job to fix.</p>
             <p>The build is quoted after the Diagnostic. If you go ahead, the £1,500 comes off the build price.</p>
             <div className="acts">
@@ -113,6 +133,9 @@ export default function Home() {
             <h2 id="book-h">What keeps coming back to you?</h2>
             <p>A question your team should be able to answer. A job that eats your week.</p>
             <p>Bring it to a 30-minute call. We&apos;ll start there.</p>
+            <div className="book-view" aria-hidden="true">
+              <Image src="/wipe/clear.webp" alt="" fill sizes="(min-width: 1100px) 38vw, 90vw" />
+            </div>
           </div>
           <Booking />
         </section>
