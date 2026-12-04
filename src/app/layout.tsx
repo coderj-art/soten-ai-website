@@ -4,7 +4,7 @@ import "./globals.css";
 
 const display = Familjen_Grotesk({ subsets: ["latin"], variable: "--display" });
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
-const description = "We put what your business knows in one place your team can ask, then fix the job that eats the most of your week.";
+const description = "We put what your business knows in one place your team can ask. Then we can fix the job that eats the most of your week.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3217")),

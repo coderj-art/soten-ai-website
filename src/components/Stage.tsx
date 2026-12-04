@@ -75,6 +75,7 @@ export default function Stage() {
           <div className="beat">
             <h2>A quick question. Again.</h2>
             <p>Someone needs the latest update. Someone needs to know what was promised. A client is waiting, and the answer is in a chat from last week.</p>
+            <p>Each question is small. Together, they make you the one every job has to pass through.</p>
           </div>
           <div className="beat">
             <h2>And when it gets busy, things slip.</h2>
@@ -87,8 +88,11 @@ export default function Stage() {
               <li>&ldquo;What did we agree with the client?&rdquo;</li>
               <li>&ldquo;How do we normally do this?&rdquo;</li>
             </ul>
-            <p className="small">These are examples. What yours can answer depends on the records we can bring in.</p>
-            <a className="btn" href="#book">{CTA}</a>
+            <p className="small">These are examples. What yours can answer depends on the records we can bring in. So we start by finding out what&apos;s there, what&apos;s missing, and which problem to fix first.</p>
+            <div className="acts">
+              <a className="btn" href="#book">{CTA}</a>
+              <span className="why">Tell us the question you hear most.</span>
+            </div>
           </div>
         </div>
       </div>
