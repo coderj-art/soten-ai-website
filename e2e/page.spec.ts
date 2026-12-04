@@ -41,3 +41,35 @@ test("no accessibility violations", async ({ page }) => {
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
   }
 });
+test("the tear band is gone", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".tear")).toHaveCount(0);
+});
+test("past work wipes the storm away to clear sky as you scroll", async ({ page }) => {
+  await page.goto("/");
+  const swap = page.locator("#work .swap");
+  await expect(swap.locator(".wipe .storm")).toBeAttached();
+  const wipe = () => swap.evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--wipe")));
+  await swap.evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.9));
+  await expect.poll(wipe, { timeout: 10_000 }).toBeLessThan(0.2);
+  await swap.evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY));
+  await expect.poll(wipe, { timeout: 10_000 }).toBeGreaterThan(0.95);
+});
+test("reduced motion shows past work already split", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const v = await page.locator("#work .swap").evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--wipe")));
+  expect(v).toBe(1);
+});
+test("the four steps light up in turn", async ({ page }) => {
+  await page.goto("/");
+  const how = page.locator("#how");
+  // past the end of the section: big screens finish the pinned stage, phones see the last step cross the 62% line
+  await how.evaluate((el) => scrollTo(0, el.getBoundingClientRect().bottom + scrollY - innerHeight * 0.3));
+  await expect(page.locator(".climb li").last()).toHaveClass(/lit/, { timeout: 10_000 });
+});
+test("headings keep their words for screen readers", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "One place to find answers. One job fixed first." })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Foundations first. Then the bottleneck." })).toBeAttached();
+});

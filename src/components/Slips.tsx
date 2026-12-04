@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { skyFrame } from "@/lib/site";
 
 const vert = /* glsl */ `
 attribute vec3 aChaos; attribute vec3 aStream; attribute vec3 aOrder;
@@ -42,8 +43,8 @@ const skyFrag = /* glsl */ `
 varying vec2 vUv; uniform sampler2D tA, tB; uniform float uF, uK, uH, uS, uD, uAsp, uImg, uOn;
 void main(){
   vec2 s=vUv;
-  float bot=-uK*.3, sc=1.15-.15*uK; vec2 c=vec2(.5,bot+.65); vec2 b=(s-c)/sc+c;
-  vec2 v=vec2(b.x,(b.y-bot)/1.3); float boxA=uAsp/1.3; vec2 iu;
+  float bot=-uK*.12, sc=1.; vec2 c=vec2(.5,bot+.65); vec2 b=(s-c)/sc+c;
+  vec2 v=vec2(b.x,(b.y-bot)/1.12); float boxA=uAsp/1.12; vec2 iu;
   if(boxA>uImg){ iu=vec2(v.x,v.y*uImg/boxA); } else { iu=vec2((v.x-.5)*boxA/uImg+.5,v.y); }
   iu=clamp(iu,0.,1.);
   vec3 col=mix(texture2D(tA,iu).rgb,texture2D(tB,iu).rgb,uF);
@@ -56,7 +57,9 @@ void main(){
   col=mix(col,vec3(.494,.784,.961),fa*uD);
   gl_FragColor=vec4(col,1.);
 }`;
-const FRAMES = 61, DRIFT = 7;
+// 81 frames cut at 8.1 fps from the 10 s MAGI-2 storm-to-clear clip (Tein, 4 Dec 2026),
+// enough that the two lightning flashes land on a frame. The last DRIFT frames loop gently once clear.
+const FRAMES = 81, DRIFT = 9;
 const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** Loose slips that file themselves into one wall. `progress` is read every frame. */
@@ -112,7 +115,7 @@ export default function Slips({ progress, still }: { progress: React.RefObject<n
     let iA = -1, iB = -1;
     const skyMat = new THREE.ShaderMaterial({
       vertexShader: skyVert, fragmentShader: skyFrag, depthWrite: false, depthTest: false,
-      uniforms: { tA: { value: tA }, tB: { value: tB }, uF: { value: 0 }, uK: { value: 0 }, uH: { value: 0.5 }, uS: { value: 0 }, uD: { value: 0 }, uAsp: { value: 1.6 }, uImg: { value: 1276 / 720 }, uOn: { value: 0 } },
+      uniforms: { tA: { value: tA }, tB: { value: tB }, uF: { value: 0 }, uK: { value: 0 }, uH: { value: 0.5 }, uS: { value: 0 }, uD: { value: 0 }, uAsp: { value: 1.6 }, uImg: { value: 1920 / 1080 }, uOn: { value: 0 } },
     });
     const skyGeo = new THREE.PlaneGeometry(2, 2);
     const sky = new THREE.Mesh(skyGeo, skyMat);
@@ -120,8 +123,9 @@ export default function Slips({ progress, still }: { progress: React.RefObject<n
     scene.add(sky);
     const setT = (t: THREE.Texture, i: number) => { const im = frames[i]; if (!im?.complete || !im.naturalWidth) return false; t.image = im; t.needsUpdate = true; return true; };
     const skyAt = (q: number, ms: number) => {
-      const L = FRAMES - 1, drift = still ? 0 : (Math.sin((ms / 1000) * 0.35) * 0.5 + 0.5) * DRIFT;
-      const f = Math.min(L, Math.min(1, q / 0.85) * (L - DRIFT) + drift), i = Math.floor(f), j = Math.min(L, i + 1);
+      // idle drift is small in the storm (so it never peeks at the clearing) and full once the sky is clear
+      const L = FRAMES - 1, wave = (Math.sin((ms / 1000) * 0.35) * 0.5 + 0.5) * (0.3 + 0.7 * sstep(0.6, 0.78, q));
+      const f = Math.min(L, skyFrame(q, L - DRIFT) + (still ? 0 : wave * DRIFT)), i = Math.floor(f), j = Math.min(L, i + 1);
       if (i !== iA && setT(tA, i)) iA = i;
       if (j !== iB && setT(tB, j)) iB = j;
       const u = skyMat.uniforms;
@@ -129,7 +133,7 @@ export default function Slips({ progress, still }: { progress: React.RefObject<n
       u.uF.value = f - i;
       u.uK.value = sstep(0.42, 0.85, q);
       u.uH.value = (1 - sstep(0.4, 0.62, q)) * 0.5;
-      u.uS.value = Math.min(1, Math.max(0, (q - 0.5) / 0.35));
+      u.uS.value = Math.min(1, Math.max(0, (q - 0.62) / 0.3)); // no sun until the storm breaks
       u.uD.value = Math.min(1, Math.max(0, (q - 0.6) / 0.35));
     };
     for (let i = 0; i < FRAMES; i++) {

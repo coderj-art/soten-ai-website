@@ -98,6 +98,7 @@ section:not(.stage){padding:calc(clamp(5rem,11vw,9.5rem)*var(--secx,1)) var(--pa
 .faq dl{display:grid;gap:2rem;margin-top:clamp(2.5rem,5vw,3.5rem)}
 .faq dt{font:600 1.25rem/1.25 var(--display),sans-serif}
 .faq dd{margin-top:.5rem;color:var(--mute);max-width:52ch}
+/* the storm band: rip the storm away to the clear sky under it */
 .book{display:grid;gap:2.5rem;background:linear-gradient(#fff,var(--sky) 30%,#9fd5f7)}
 .book .intro p{font-size:1.2rem;margin-top:1rem;max-width:40ch}
 .cal{background:var(--paper);color:var(--ink);min-width:0;border-radius:10px;padding:.5rem;min-height:780px;box-shadow:var(--shade)}
@@ -107,10 +108,41 @@ footer{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-cont
 footer a{min-height:44px;display:inline-flex;align-items:center}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.w>span{display:inline-block;will-change:transform}
 .step{transition:color .6s var(--ease)}.climb li.lit .step{color:var(--ink)}
 @media(max-width:899px){.beat{padding-top:5.25rem}.beat .acts{margin-top:1.3rem;gap:.6rem 1.2rem}}
 .sub span{display:block}.sub span+span{margin-top:.45rem}
+/* Below-the-hero motion (timings from Polpharma's source, research/award-motion-2026-12-04/rea-pass.md).
+   Everything here reads correctly with no JS or with reduced motion: classes .run/.held/.over are added by Motion.tsx. */
+.how{position:relative}
+.climb{position:relative;z-index:1}
+.climb li{transition:opacity .6s var(--ease)}
+.arc{display:none}
+.how.run{height:340svh;padding:0}
+.how.run .how-in{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:4.5rem var(--pad) 2rem}
+.how.run .climb li:not(.lit){opacity:.38}
+.how.run .arc{display:block;position:absolute;left:var(--pad);right:var(--pad);top:64%;bottom:5%;pointer-events:none}
+.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arc path{fill:none;stroke-width:2}
+.arc .track{stroke:rgba(10,16,48,.16);stroke-dasharray:2 9}
+.arc .lit-path{stroke:var(--hot)}
+.sun{position:absolute;left:0;top:100%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 8px rgba(255,107,56,.18),0 0 44px 12px rgba(255,133,88,.45)}
+.swap{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;padding:clamp(1.25rem,3.5vw,2.75rem);--wipe:1}
+.wipe{position:absolute;inset:0;z-index:-1;background:var(--storm)}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 50%}
+.wipe .storm{clip-path:inset(0 0 calc(var(--wipe)*50%) 0)}
+.wipe::after{content:"";position:absolute;left:0;right:0;top:calc(100% - var(--wipe)*50%);height:2px;background:var(--hot);box-shadow:0 0 18px 2px rgba(255,107,56,.6)}
+.swap .side h3{color:#fff;text-shadow:0 1px 12px rgba(10,16,48,.7)}
+.rule{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(10,16,48,.22)}
+.price{position:relative}.price>.rule{position:relative;display:block;grid-column:1/-1;margin-top:clamp(2.5rem,5vw,3.5rem)}
+.price>.rule+.diag{margin-top:2rem}
+.faq dl>div{position:relative;padding-top:1.5rem}
+.faq.held{position:sticky;z-index:0}
+.faq.held::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(var(--cover,0)*.35);pointer-events:none}
+.book.over{position:relative;z-index:1;border-radius:28px 28px 0 0;box-shadow:0 -28px 60px -32px rgba(10,16,48,.5)}
+@media(min-width:760px){
+  .wipe .storm{clip-path:inset(0 calc(var(--wipe)*50%) 0 0)}
+  .wipe::after{top:0;bottom:0;right:auto;left:calc(100% - var(--wipe)*50%);width:2px;height:auto}
+}
 @media(min-width:760px){
   .swap{grid-template-columns:1fr 1fr;gap:4rem}
   .faq dl{grid-template-columns:1fr 1fr;gap:2.5rem 4rem}
