@@ -106,7 +106,15 @@ section:not(.stage){padding:clamp(5rem,11vw,9.5rem) var(--pad)}
 footer{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:2rem var(--pad);background:#9fd5f7;color:var(--ink)}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.w>span{display:inline-block;will-change:transform}
+.cloudband{position:relative;height:clamp(200px,34vw,460px);overflow:hidden;--m:linear-gradient(transparent,#000 42%,#000 58%,transparent),linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+.cloudband.b1{background:var(--sky-2);margin:-1px 0}.cloudband.b2{background:#fff;margin:-1px 0}
+.cloudband i{position:absolute;inset:-18% -6%;background:url(/sky/f061.webp) center 70%/cover;opacity:.8;filter:saturate(.75) brightness(1.12)}
+.cloudband.b2 i{background-image:url(/sky/f045.webp);transform:scaleX(-1)}
+.step{transition:color .6s var(--ease)}.climb li.lit .step{color:var(--ink)}
 @media(max-width:899px){.beat{padding-top:5.25rem}.beat .acts{margin-top:1.3rem;gap:.6rem 1.2rem}}
+.sub span{display:block}.sub span+span{margin-top:.45rem}
 @media(min-width:760px){
   .swap{grid-template-columns:1fr 1fr;gap:4rem}
   .faq dl{grid-template-columns:1fr 1fr;gap:2.5rem 4rem}

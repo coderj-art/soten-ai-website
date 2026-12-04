@@ -66,7 +66,11 @@ export default function Stage() {
         <div className="beats">
           <div className="beat first on">
             <h1>Every question shouldn&apos;t have to come through you.</h1>
-            <p>You know where each job stands and what the client agreed. Your team doesn&apos;t, so they ask you. We put what your business knows in one place your team can ask. Then we can fix the job that eats the most of your week.</p>
+            <p className="sub">
+              <span>You know where each job stands. Your team doesn&apos;t, so they ask you.</span>
+              <span>We put what your business knows in one place they can ask.</span>
+              <span>Then we can fix the job that eats your week.</span>
+            </p>
             <div className="acts">
               <a className="btn" href="#book">{CTA}</a>
               <span className="why">Tell us where work keeps getting stuck.</span>
@@ -74,7 +78,7 @@ export default function Stage() {
           </div>
           <div className="beat">
             <h2>A quick question. Again.</h2>
-            <p>Someone needs the latest update. Someone needs to know what was promised. A client is waiting, and the answer is in a chat from last week.</p>
+            <p>Someone needs the latest update. A client is waiting (and the answer is in a chat from last week).</p>
             <p>Each question is small. Together, they make you the one every job has to pass through.</p>
           </div>
           <div className="beat">
@@ -88,7 +92,7 @@ export default function Stage() {
               <li>&ldquo;What did we agree with the client?&rdquo;</li>
               <li>&ldquo;How do we normally do this?&rdquo;</li>
             </ul>
-            <p className="small">These are examples. What yours can answer depends on the records we can bring in. So we start by finding out what&apos;s there, what&apos;s missing, and which problem to fix first.</p>
+            <p className="small">These are examples. What yours can answer depends on the records we can bring in. So first we find out what&apos;s there and what&apos;s missing.</p>
             <div className="acts">
               <a className="btn" href="#book">{CTA}</a>
               <span className="why">Tell us the question you hear most.</span>
