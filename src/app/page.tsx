@@ -1,6 +1,7 @@
 import Booking from "@/components/Booking";
 import Motion from "@/components/Motion";
 import Stage from "@/components/Stage";
+import TweaksLoader from "@/components/TweaksLoader";
 import { BOOKING_URL, CTA } from "@/lib/site";
 
 const before = ["Consultant locations on a whiteboard", "No pipeline", "Notes and voice notes getting lost", "Most of it in the owner's head"];
@@ -32,8 +33,6 @@ export default function Home() {
           </ol>
           <p className="lede">So your team finds more answers without you. And you spend less of your day holding it all together.</p>
         </section>
-
-        <div className="cloudband b1" aria-hidden="true"><i /></div>
 
         <section id="how" className="how" aria-labelledby="how-h">
           <h2 id="how-h">Foundations first. Then the bottleneck.</h2>
@@ -84,8 +83,6 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="cloudband b2" aria-hidden="true"><i /></div>
-
         <section className="faq" aria-labelledby="faq-h">
           <h2 id="faq-h">Questions</h2>
           <dl>
@@ -113,6 +110,7 @@ export default function Home() {
         <span>© {new Date().getFullYear()}</span>
       </footer>
       <Motion />
+      <TweaksLoader />
     </>
   );
 }

@@ -18,7 +18,8 @@ test("scroll moves through the story and clears the sky", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".stage.live")).toBeAttached();
   await page.evaluate(() => { const s = document.querySelector<HTMLElement>(".stage")!; scrollTo(0, s.offsetHeight - innerHeight); });
-  await expect(page.locator(".beat.on h2")).toContainText("questions you already hear");
+  // generous: software WebGL on a busy machine can take a few seconds to settle the scroll
+  await expect(page.locator(".beat.on h2")).toContainText("questions you already hear", { timeout: 15_000 });
   await expect(page.locator(".stage.clear")).toBeAttached();
 });
 test("reduced motion shows every beat on the cleared sky", async ({ page }) => {

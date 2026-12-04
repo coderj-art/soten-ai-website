@@ -19,7 +19,7 @@ const watch = (cb: () => void) => {
 const CLEAR_FROM = 3;
 
 export default function Stage() {
-  const still = useSyncExternalStore(watch, () => matchMedia(RM).matches, () => false);
+  const still = useSyncExternalStore(watch, () => matchMedia(RM).matches || localStorage.getItem("tweak-still") === "1", () => false);
   const root = useRef<HTMLElement>(null);
   const progress = useRef(0);
   useEffect(() => {

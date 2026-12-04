@@ -5,11 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-/** Below-the-hero motion: headings rise word by word, cloud bands drift,
+/** Below-the-hero motion: headings rise word by word,
  *  the steps build up, and the "after" notes file themselves into line. */
 export default function Motion() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("tweak-still") === "1") return;
     gsap.registerPlugin(ScrollTrigger);
     let ctx: gsap.Context | undefined;
     const raf = requestAnimationFrame(() => {
@@ -26,13 +26,6 @@ export default function Motion() {
           gsap.from(h.querySelectorAll(".w > span"), {
             yPercent: 115, duration: 1.1, ease: "expo.out", stagger: 0.06,
             scrollTrigger: { trigger: h, start: "top 88%", once: true },
-          });
-        });
-
-        gsap.utils.toArray<HTMLElement>(".cloudband i").forEach((c, k) => {
-          gsap.fromTo(c, { yPercent: -8, xPercent: k % 2 ? 4 : -4 }, {
-            yPercent: 8, xPercent: k % 2 ? -4 : 4, ease: "none",
-            scrollTrigger: { trigger: c.parentElement, start: "top bottom", end: "bottom top", scrub: true },
           });
         });
 
