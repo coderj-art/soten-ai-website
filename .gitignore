@@ -11,3 +11,10 @@ playwright-report/
 .DS_Store
 .impeccable/
 research/shots/
+research/
+
+# drafts with research references stay local
+copy/
+
+# local tweak-panel saves, folded into the source by hand
+/tweaks/

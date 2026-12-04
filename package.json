@@ -13,7 +13,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:all": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:e2e"
+    "test:all": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:e2e",
+    "hf:sky": "node --env-file-if-exists=.env.local scripts/higgsfield/sky.mts"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -25,14 +26,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@higgsfield/client": "^0.2.6",
+    "@playwright/test": "^1.62.1",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "latest",
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.62.1",
-    "@testing-library/react": "^16.3.2",
-    "@testing-library/jest-dom": "^6",
     "@vitejs/plugin-react": "^6.0.5",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",

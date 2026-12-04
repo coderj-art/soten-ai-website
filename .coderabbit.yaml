@@ -1,0 +1,79 @@
+# CodeRabbit configuration — starter template
+# Copy to repo root as `.coderabbit.yaml` on the first story PR.
+# Reference: https://docs.coderabbit.ai/configuration
+
+language: en-GB
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+
+  # Files CodeRabbit should skip.
+  # Purpose: keep reviews focused on application code, not planning docs or generated files.
+  path_filters:
+    # Planning + launch docs — James reviews these manually
+    - "!BEFORE-LAUNCH.md"
+    - "!NEXT-PHASE.md"
+    - "!_bmad-output/**"
+    - "!design-artifacts/**"
+    - "!halo-research/**"
+    - "!research/**"
+
+    # Generated / vendored code
+    - "!convex/_generated/**"
+    - "!**/*.generated.ts"
+    - "!**/*.generated.tsx"
+
+    # Build outputs + caches
+    - "!.next/**"
+    - "!dist/**"
+    - "!build/**"
+    - "!out/**"
+    - "!.vercel/**"
+    - "!.turbo/**"
+    - "!node_modules/**"
+
+    # Lockfiles — reviewed by dependabot/renovate, not humans
+    - "!package-lock.json"
+    - "!yarn.lock"
+    - "!pnpm-lock.yaml"
+    - "!bun.lockb"
+
+    # Asset catalogs + binaries
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.svg"
+    - "!**/*.ico"
+    - "!**/*.woff"
+    - "!**/*.woff2"
+    - "!**/*.mp4"
+    - "!**/*.pdf"
+
+    # iOS / Android platform internals (if cross-platform)
+    - "!**/*.xcodeproj/**"
+    - "!**/*.xcworkspace/**"
+    - "!**/Pods/**"
+    - "!android/**/build/**"
+    - "!android/.gradle/**"
+
+  tools:
+    # Enable the linters that make sense for TS/JS stack.
+    eslint:
+      enabled: true
+    markdownlint:
+      enabled: false  # planning docs intentionally loose
+    yamllint:
+      enabled: true
+    actionlint:
+      enabled: true  # catches GitHub Actions workflow bugs
+
+chat:
+  auto_reply: true
