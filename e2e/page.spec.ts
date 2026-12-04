@@ -9,26 +9,14 @@ test("loads clean, with no sideways scroll", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  const webgl = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
-  if (webgl) await expect(page.locator(".slips canvas")).toBeAttached();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
-test("scroll moves through the story", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator(".stage.live")).toBeAttached();
-  await page.evaluate(() => { const s = document.querySelector<HTMLElement>(".stage")!; scrollTo(0, s.offsetHeight - innerHeight); });
-  await expect(page.locator(".beat.on h2")).toContainText("what should I work on next");
-});
+// Story and reduced-motion tests come back with the version 2 hero.
 test("booking calendar is embedded", async ({ page }) => {
   await page.goto("/#book");
   await page.locator("#book").scrollIntoViewIfNeeded();
   await expect(page.locator(".cal iframe")).toHaveAttribute("src", /cal\.com\/.+layout=month_view/);
-});
-test("reduced motion shows every beat", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  for (const b of await page.locator(".beat").all()) await expect(b).toBeVisible();
 });
 test("no accessibility violations", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
