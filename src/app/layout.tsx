@@ -4,15 +4,15 @@ import "./globals.css";
 
 const display = Familjen_Grotesk({ subsets: ["latin"], variable: "--display" });
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
-const description = "AI operating systems, lead generation and lead response, built around how your business already works.";
+const description = "We put what your business knows in one place your team can ask, then fix the job that eats the most of your week.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3217")),
-  title: "Soten | AI systems for your business",
+  title: "Sōten | Every question shouldn't have to come through you",
   description,
-  openGraph: { title: "Soten | AI systems for your business", description, type: "website" },
+  openGraph: { title: "Sōten | Every question shouldn't have to come through you", description, type: "website" },
 };
-export const viewport: Viewport = { themeColor: "#1f2be0" };
+export const viewport: Viewport = { themeColor: "#3d5570" };
 
 export default function Root({ children }: { children: React.ReactNode }) {
   return <html lang="en-GB" className={`${display.variable} ${body.variable}`}><body>{children}</body></html>;

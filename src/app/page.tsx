@@ -1,15 +1,112 @@
-// SCAFFOLDING: placeholder so the app builds and the booking/privacy plumbing stays tested.
-// Replaced by the version 2 page once its copy and design are approved.
 import Booking from "@/components/Booking";
+import Stage from "@/components/Stage";
+import { BOOKING_URL, CTA } from "@/lib/site";
+
+const before = ["Consultant locations on a whiteboard", "No pipeline", "Notes and voice notes getting lost", "Most of it in the owner's head"];
+const after = ["Consultant tracking, with history", "A pipeline", "Notes and voice notes in one place", "An AI layer they can ask questions"];
 
 export default function Home() {
   return (
-    <main>
-      <h1>Soten, version 2 in progress</h1>
-      <p>This page is a placeholder while the new site is built.</p>
-      <section id="book" aria-label="Book a call">
-        <Booking />
-      </section>
-    </main>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="nav">
+        <a className="brand" href="#main" aria-label="Sōten, back to top">Sōten</a>
+        <nav aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#work">Past work</a>
+          <a href="#price">Pricing</a>
+        </nav>
+        <a className="btn small" href="#book">{CTA}</a>
+      </header>
+      <main id="main">
+        <Stage />
+
+        <section id="build" className="build" aria-labelledby="build-h">
+          <h2 id="build-h">One place to find answers. One job fixed first.</h2>
+          <p className="lede">We call it an AI operating system. In plain words, it&apos;s three things:</p>
+          <ol className="layers">
+            <li><h3>What your business knows</h3><p>Your services, how jobs run, who does what. The things people usually have to ask you.</p></li>
+            <li><h3>The records behind the work</h3><p>Brought into one place and checked. The AI reads from these records.</p></li>
+            <li><h3>One job made easier</h3><p>A system built around the job that piles up the most.</p></li>
+          </ol>
+          <p className="lede">So your team finds more answers without you, and you spend less of the day holding it all together.</p>
+        </section>
+
+        <section id="how" className="how" aria-labelledby="how-h">
+          <h2 id="how-h">Foundations first. Then the bottleneck.</h2>
+          <ol className="climb">
+            <li><span className="step" aria-hidden="true">1</span><h3>Learn how your business works</h3><p>What you sell, who does what, how a job moves through the business.</p></li>
+            <li><span className="step" aria-hidden="true">2</span><h3>Get the records in order</h3><p>We check what you already keep and what can be used. We tell you what&apos;s missing before anything depends on it.</p></li>
+            <li><span className="step" aria-hidden="true">3</span><h3>Give your team a place to ask</h3><p>Built on that knowledge and those records.</p></li>
+            <li><span className="step" aria-hidden="true">4</span><h3>Fix the first job</h3><p>The one taking the most time. More can be built on the same base later.</p></li>
+          </ol>
+        </section>
+
+        <section id="work" className="work" aria-labelledby="work-h">
+          <h2 id="work-h">From a whiteboard to one system.</h2>
+          <p className="lede">A project management firm tracked where its consultants were on a whiteboard. Most of it lived in the owner&apos;s head. We built them one system.</p>
+          <div className="swap">
+            <div className="side before">
+              <h3>Before</h3>
+              <ul>{before.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+            <div className="side after">
+              <h3>After</h3>
+              <ul>{after.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </div>
+          <p className="result">It took about four weeks. Things stopped getting lost.</p>
+          <div className="acts">
+            <a className="btn" href="#book">{CTA}</a>
+            <span className="why">Tell us what keeps getting lost in yours.</span>
+          </div>
+        </section>
+
+        <section id="price" className="price" aria-labelledby="price-h">
+          <h2 id="price-h">Work out what to build before you pay for a build.</h2>
+          <div className="diag">
+            <h3>The Diagnostic</h3>
+            <p className="fig">£1,500 <span>one week</span></p>
+            <p>We look at how work moves through your business, what records you have, and which job to fix first.</p>
+            <p>The build is quoted after the Diagnostic. If you go ahead, the £1,500 comes off the build price.</p>
+            <div className="acts">
+              <a className="btn" href="#book">{CTA}</a>
+              <span className="why">Start with the job that keeps landing back on your desk.</span>
+            </div>
+          </div>
+          <div className="yours">
+            <h3>Built for your business. Handed over to you.</h3>
+            <p>You talk directly to the person building it. At the end, we hand over the code. It&apos;s yours.</p>
+            <p>Monthly support is there afterwards if you want it. Lead response and lead generation can be added once the base is in.</p>
+          </div>
+        </section>
+
+        <section className="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">Questions</h2>
+          <dl>
+            <div><dt>Is this for a business like mine?</dt><dd>If your team keeps needing you to find something, explain how it&apos;s done, or keep a job moving, it&apos;s worth a call.</dd></div>
+            <div><dt>What if our records are a mess?</dt><dd>That&apos;s fine. We check what&apos;s there and what needs sorting. What you have shapes what we can build.</dd></div>
+            <div><dt>Will it work with the tools we already use?</dt><dd>It depends on the tools and the information you need. Tell us what you use on the call and we&apos;ll say what needs checking.</dd></div>
+            <div><dt>What does it cost?</dt><dd>The Diagnostic is £1,500 for one week. The build is quoted after, with the £1,500 taken off if you go ahead. Monthly support is optional.</dd></div>
+            <div><dt>Who builds it?</dt><dd>You work directly with the person building it.</dd></div>
+          </dl>
+        </section>
+
+        <section id="book" className="book" aria-labelledby="book-h">
+          <div className="intro">
+            <h2 id="book-h">What keeps coming back to you?</h2>
+            <p>A question your team should be able to answer. Something nobody can find. A job that eats your week.</p>
+            <p>Bring it to a 30-minute call. We&apos;ll start there.</p>
+          </div>
+          <Booking />
+        </section>
+      </main>
+      <footer>
+        <span>Sōten</span>
+        <a href="/privacy">Privacy</a>
+        <a href={BOOKING_URL}>{CTA} on Cal.com</a>
+        <span>© {new Date().getFullYear()}</span>
+      </footer>
+    </>
   );
 }
