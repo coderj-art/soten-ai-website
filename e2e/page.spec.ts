@@ -126,3 +126,60 @@ test("headings keep their words for screen readers", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "One place to find answers. One job fixed first." })).toBeAttached();
   await expect(page.getByRole("heading", { name: "Foundations first. Then the bottleneck." })).toBeAttached();
 });
+
+test("below the hero the page shows tools and data, not mountain photos", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("main > section:not(.stage) img[src*='sky'], main img[src*='wipe']")).toHaveCount(0);
+  await expect(page.locator(".book-view")).toHaveCount(0);
+  await expect(page.locator(".layers .chip")).toHaveCount(9);
+  await expect(page.locator(".like img")).toHaveCount(4);
+});
+
+test("tools join their layers as each one arrives", async ({ page }) => {
+  await page.goto("/");
+  const waiting = page.locator(".layers li.wait");
+  await expect(waiting).toHaveCount(3);
+  await page.locator(".build .lede").last().scrollIntoViewIfNeeded();
+  await expect(waiting).toHaveCount(0);
+});
+
+test("the ask example answers for the business you pick", async ({ page }) => {
+  await page.goto("/");
+  const how = page.locator("#how");
+  // Focus, then Enter: the keyboard route also brings the frame into view on the sideways reel.
+  await how.getByRole("button", { name: "Trades business" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(how.getByRole("button", { name: "Trades business" })).toHaveAttribute("aria-pressed", "true");
+  await expect(how.locator(".question")).toContainText("Where are we on the Hughes job?");
+  await expect(how.locator(".reply")).toHaveClass(/in/);
+  await expect(how.locator(".reply")).toContainText("Install booked for the 14th.");
+  await expect(how.locator(".tiles")).toContainText("Jobs chased");
+  await expect(how.locator(".note")).toHaveText("A made-up example, to show how it works.");
+});
+
+test("the week dial counts to four across the case study", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "the dial is tied to the sideways wipe on desktop");
+  await page.goto("/");
+  const comparison = page.locator(".comparison");
+  await expect(comparison).toHaveClass(/moving/);
+  const off = comparison.locator(".weeks li.off");
+  const scrollToProgress = (progress: number) => comparison.evaluate((el, p) => {
+    const rect = el.getBoundingClientRect();
+    scrollTo({ top: scrollY + rect.top + (rect.height - innerHeight) * p, behavior: "instant" });
+  }, progress);
+  await scrollToProgress(0.02);
+  await expect(off).toHaveCount(4);
+  await scrollToProgress(0.5);
+  await expect(off).toHaveCount(2);
+  await scrollToProgress(1);
+  await expect(off).toHaveCount(0);
+});
+
+test("reduced motion shows each section's end frame", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".stage.static")).toBeAttached();
+  await expect(page.locator(".wait, .staged, .weeks .off, .like.storm, .toolrow.drift")).toHaveCount(0);
+  await expect(page.locator("#how .reply")).toHaveClass(/in/);
+  await expect(page.locator("#how .question")).toContainText("Which orders are late this week?");
+});
